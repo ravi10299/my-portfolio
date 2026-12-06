@@ -1,210 +1,104 @@
-.contact{
-    background: var(--bg);
-    padding: 100px 8%;
+.contact {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: clamp(1.4rem, 6vw, 5rem);
 }
 
-.container{
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 70px;
-    align-items: center;
+.intro {
+  margin-top: 0.75rem;
+  max-width: 23rem;
 }
 
-.title{
-    color: var(--secondary);
-    font-weight: 600;
-    letter-spacing: 1px;
+address {
+  display: grid;
+  justify-items: start;
+  gap: 0.4rem;
+  margin-top: 1.25rem;
+  font-style: normal;
 }
 
-.contact h2{
-    font-size: 32px;
-    margin: 20px 0;
-    color: var(--text);
+address a {
+  color: var(--accent);
+  overflow-wrap: anywhere;
+  text-underline-offset: 0.2em;
 }
 
-.contact p{
-    color: var(--subtext);
-    line-height: 1.8;
-    margin-bottom: 40px;
+form {
+  padding: clamp(1rem, 3vw, 1.65rem);
+  border: 1px solid var(--line);
+  border-radius: 0.8rem;
+  background: var(--surface);
 }
 
-.info{
-    display: flex;
-    flex-direction: column;
-    gap: 25px;
+fieldset {
+  display: grid;
+  min-width: 0;
+  gap: 0.9rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
 }
 
-.item{
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    color: var(--text);
-    font-size: 18px;
+.field-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
 }
-
-.item span{
-    color: var(--subtext);
+.field {
+  display: grid;
+  gap: 0.3rem;
 }
-
-form{
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
+label {
+  font-size: 0.88rem;
+  font-weight: 700;
 }
 
 input,
-textarea{
-    width: 100%;
-    padding: 16px;
-    background: var(--card);
-    color: var(--text);
-    border: 1px solid transparent;
-    border-radius: 12px;
-    font-size: 16px;
-    outline: none;
-    transition: .3s;
+textarea {
+  width: 100%;
+  min-height: 2.65rem;
+  padding: 0.45rem 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: 0.4rem;
+  background: var(--bg);
+  color: var(--text);
 }
 
-input::placeholder,
-textarea::placeholder{
-    color: var(--subtext);
+textarea {
+  resize: vertical;
 }
-
-input:focus,
-textarea:focus{
-    border-color: var(--primary);
-    box-shadow: 0 0 12px rgba(37, 99, 235, .25);
-}
-
-textarea{
-    resize: vertical;
-    min-height: 180px;
-}
-
-button{
-    padding: 16px;
-    background: var(--primary);
-    color: #fff;
-    border: none;
-    border-radius: 12px;
-    font-size: 18px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: .3s;
-}
-
-button:hover{
-    transform: translateY(-3px);
-    background: var(--secondary);
-    box-shadow: 0 10px 25px rgba(37,99,235,.3);
-}
-
-@media(max-width:768px){
-
-    .container{
-        grid-template-columns: 1fr;
-        gap: 40px;
-    }
-
-    .contact{
-        padding: 80px 20px;
-    }
-
-    .contact h2{
-        font-size: 23px;
-    }
-
+[aria-invalid='true'] {
+  border-color: var(--danger);
 }
 .error {
-  color: red;
-  font-size: 13px;
-  margin-top: 5px;
-  margin-bottom: 10px;
+  color: var(--danger);
+  font-size: 0.85rem;
 }
-
+.field .error:empty {
+  display: none;
+}
+.success {
+  color: var(--accent);
+}
+[role='status'] p {
+  margin-top: 0.65rem;
+}
+button {
+  justify-self: start;
+}
 button:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
+  opacity: 0.65;
+  cursor: wait;
 }
 
-button:not(:disabled) {
-  cursor: pointer;
-}
-
-.success-message,
-.error-message {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 14px 18px;
-  border-radius: 10px;
-  margin-bottom: 20px;
-  animation: slideDown 0.3s ease;
-}
-
-.success-message {
-  background: #e8f8ef;
-  border: 1px solid #a7e3bd;
-  color: #167a43;
-}
-
-.error-message {
-  background: #fff0f0;
-  border: 1px solid #f1aaaa;
-  color: #c62828;
-}
-
-.icon {
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: bold;
-  flex-shrink: 0;
-}
-
-.success-message .icon {
-  background: #20a45a;
-  color: white;
-}
-
-.error-message .icon {
-  background: #d32f2f;
-  color: white;
-}
-
-.success-message p,
-.error-message p {
-  margin: 3px 0 0;
-  font-size: 14px;
-}
-
-@keyframes slideDown {
-  from {
-    opacity: 0;
-    transform: translateY(-10px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
+@media (max-width: 47rem) {
+  .contact {
+    grid-template-columns: 1fr;
   }
 }
 
-.spinner {
-  width: 16px;
-  height: 16px;
-  border: 2px solid currentColor;
-  border-top-color: transparent;
-  border-radius: 50%;
-  display: inline-block;
-  animation: spin 0.7s linear infinite;
-}
-
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
+@media (max-width: 29rem) {
+  .field-row {
+    grid-template-columns: 1fr;
   }
 }

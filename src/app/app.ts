@@ -1,5 +1,4 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component } from '@angular/core';
 import { Navbar } from './components/navbar/navbar';
 import { Hero } from './components/hero/hero';
 import { About } from './components/about/about';
@@ -8,7 +7,6 @@ import { Experience } from './components/experience/experience';
 import { ProjectsComponent } from './components/projects/projects';
 import { Contact } from './components/contact/contact';
 import { FooterComponent } from './components/footer/footer';
-import AOS from 'aos';
 
 @Component({
   selector: 'app-root',
@@ -16,11 +14,4 @@ import AOS from 'aos';
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
-export class App {
-  ngOnInit() {
-    AOS.init({
-      duration: 1000,
-      once: true,
-    });
-  }
-}
+export class App {}

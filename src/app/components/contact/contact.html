@@ -1,112 +1,109 @@
-<section class="contact" id="contact" data-aos="fade-up">
-  <div class="container">
-    <div class="left">
-      <span class="title"> Contact Me </span>
-
-      <h2>Let's Build Something Amazing</h2>
-
-      <p>
-        I'm available for Full Stack Java Developer opportunities, freelance projects and
-        collaborations.
+<section class="section" id="contact" aria-labelledby="contact-title">
+  <div class="wrap contact">
+    <div>
+      <h2 class="section-heading" id="contact-title">Get in touch</h2>
+      <p class="intro muted">
+        Reach out about Java full-stack roles, freelance work, or collaborations.
       </p>
-
-      <div class="info">
-        <div class="item">
-          📧
-          <span>ravi.verma10299@gmail.com</span>
-        </div>
-
-        <div class="item">
-          📱
-          <span>+917068338232</span>
-        </div>
-
-        <div class="item">
-          📍
-          <span>Varanasi, Uttar Pradesh</span>
-        </div>
-      </div>
+      <address>
+        <a href="mailto:ravi.verma10299@gmail.com">ravi.verma10299@gmail.com</a>
+        <a href="tel:+917068338232">+91 70683 38232</a>
+        <span class="muted">Pune, India</span>
+      </address>
     </div>
 
-    <div class="right">
-      <div *ngIf="showSuccess" class="success-message">
-        <span class="icon">✓</span>
-        <div>
-          <strong>Message Sent!</strong>
-          <p>Thank you! Your message has been sent successfully.</p>
+    <form [formGroup]="contactForm" (ngSubmit)="submit()">
+      <fieldset [disabled]="status() === 'sending'">
+        <div class="field-row">
+          <div class="field">
+            <label for="contact-name">Name</label>
+            <input
+              id="contact-name"
+              type="text"
+              autocomplete="name"
+              formControlName="name"
+              required
+              aria-describedby="contact-name-error"
+              [attr.aria-invalid]="
+                contactForm.controls.name.touched && contactForm.controls.name.invalid
+              "
+            />
+            <div id="contact-name-error" class="error">
+              @if (contactForm.controls.name.touched && contactForm.controls.name.invalid) {
+                Enter your name.
+              }
+            </div>
+          </div>
+          <div class="field">
+            <label for="contact-email">Email</label>
+            <input
+              id="contact-email"
+              type="email"
+              autocomplete="email"
+              formControlName="email"
+              required
+              aria-describedby="contact-email-error"
+              [attr.aria-invalid]="
+                contactForm.controls.email.touched && contactForm.controls.email.invalid
+              "
+            />
+            <div id="contact-email-error" class="error">
+              @if (contactForm.controls.email.touched && contactForm.controls.email.invalid) {
+                Enter a valid email address.
+              }
+            </div>
+          </div>
         </div>
-      </div>
-
-      <div *ngIf="showError" class="error-message">
-        <span class="icon">!</span>
-        <div>
-          <strong>Something went wrong!</strong>
-          <p>Unable to send your message. Please try again.</p>
+        <div class="field">
+          <label for="contact-subject">Subject</label>
+          <input
+            id="contact-subject"
+            type="text"
+            formControlName="subject"
+            required
+            aria-describedby="contact-subject-error"
+            [attr.aria-invalid]="
+              contactForm.controls.subject.touched && contactForm.controls.subject.invalid
+            "
+          />
+          <div id="contact-subject-error" class="error">
+            @if (contactForm.controls.subject.touched && contactForm.controls.subject.invalid) {
+              Enter a subject.
+            }
+          </div>
         </div>
-      </div>
-
-      <form [formGroup]="contactForm" (ngSubmit)="submit()">
-        <!-- Name -->
-        <input type="text" placeholder="Full Name" formControlName="name" />
-
-        <div
-          class="error"
-          *ngIf="contactForm.get('name')?.touched && contactForm.get('name')?.hasError('required')"
-        >
-          Name is required.
+        <div class="field">
+          <label for="contact-message">Message</label>
+          <textarea
+            id="contact-message"
+            rows="4"
+            formControlName="message"
+            required
+            aria-describedby="contact-message-error"
+            [attr.aria-invalid]="
+              contactForm.controls.message.touched && contactForm.controls.message.invalid
+            "
+          ></textarea>
+          <div id="contact-message-error" class="error">
+            @if (contactForm.controls.message.touched && contactForm.controls.message.invalid) {
+              Enter a message.
+            }
+          </div>
         </div>
-
-        <!-- Email -->
-        <input type="email" placeholder="Email" formControlName="email" />
-
-        <div
-          class="error"
-          *ngIf="
-            contactForm.get('email')?.touched && contactForm.get('email')?.hasError('required')
-          "
-        >
-          Email is required.
-        </div>
-
-        <div
-          class="error"
-          *ngIf="contactForm.get('email')?.touched && contactForm.get('email')?.hasError('email')"
-        >
-          Please enter a valid email address.
-        </div>
-
-        <!-- Subject -->
-        <input type="text" placeholder="Subject" formControlName="subject" />
-
-        <div
-          class="error"
-          *ngIf="
-            contactForm.get('subject')?.touched && contactForm.get('subject')?.hasError('required')
-          "
-        >
-          Subject is required.
-        </div>
-
-        <!-- Message -->
-        <textarea rows="6" placeholder="Message" formControlName="message"></textarea>
-
-        <div
-          class="error"
-          *ngIf="
-            contactForm.get('message')?.touched && contactForm.get('message')?.hasError('required')
-          "
-        >
-          Message is required.
-        </div>
-
-        <button type="submit" [disabled]="contactForm.invalid || isSending">
-          <span *ngIf="isSending" class="spinner"></span>
-
-          <span>
-            {{ isSending ? 'Sending...' : 'Send Message' }}
-          </span>
+        <button class="button button-primary" type="submit">
+          {{ status() === 'sending' ? 'Sending…' : 'Send message' }}
         </button>
-      </form>
-    </div>
+      </fieldset>
+      <div role="status">
+        @if (status() === 'sent') {
+          <p class="success">Your message was sent. Thank you for reaching out.</p>
+        } @else if (status() === 'error') {
+          <p class="error">
+            Your message could not be sent. Try again or
+            <a href="mailto:ravi.verma10299@gmail.com">email me directly</a>.
+          </p>
+        }
+      </div>
+    </form>
   </div>
 </section>

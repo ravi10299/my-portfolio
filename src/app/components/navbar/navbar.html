@@ -1,50 +1,42 @@
-<nav>
-  <div class="logo">RV</div>
+<header (keydown.escape)="closeWithEscape(menuToggle)">
+  <nav class="wrap nav" aria-label="Primary">
+    <a class="brand" href="#home" (click)="selectSection('home')">
+      <span class="monogram" aria-hidden="true">RV</span>
+      <span>Ravi Verma</span>
+    </a>
 
-  <!-- Mobile Menu Icon -->
-  <div class="menu-icon" (click)="toggleMenu()">
-    {{ menuOpen ? '✕' : '☰' }}
-  </div>
+    <button
+      #menuToggle
+      type="button"
+      class="control menu-toggle"
+      aria-controls="portfolio-navigation"
+      [attr.aria-expanded]="menuOpen()"
+      (click)="menuOpen.set(!menuOpen())"
+    >
+      {{ menuOpen() ? 'Close' : 'Menu' }}
+    </button>
 
-  <ul [class.mobile-menu]="menuOpen">
-    <li>
-      <a href="#home" (click)="closeMenu()" [class.active]="activeSection() === 'home'"> Home </a>
-    </li>
+    <ul id="portfolio-navigation" [class.open]="menuOpen()">
+      @for (link of links; track link.id) {
+        <li>
+          <a
+            [href]="'#' + link.id"
+            [attr.aria-current]="activeSection() === link.id ? 'location' : null"
+            (click)="selectSection(link.id)"
+            >{{ link.label }}</a
+          >
+        </li>
+      }
+    </ul>
 
-    <li>
-      <a href="#about" (click)="closeMenu()" [class.active]="activeSection() === 'about'">
-        About
-      </a>
-    </li>
-
-    <li>
-      <a href="#skills" (click)="closeMenu()" [class.active]="activeSection() === 'skills'">
-        Skills
-      </a>
-    </li>
-
-    <li>
-      <a href="#projects" (click)="closeMenu()" [class.active]="activeSection() === 'projects'">
-        Projects
-      </a>
-    </li>
-
-    <li>
-      <a href="#experience" (click)="closeMenu()" [class.active]="activeSection() === 'experience'">
-        Experience
-      </a>
-    </li>
-
-    <li>
-      <a href="#contact" (click)="closeMenu()" [class.active]="activeSection() === 'contact'">
-        Contact
-      </a>
-    </li>
-
-    <li>
-      <button class="theme-btn" (click)="theme.toggleTheme()">
-        {{ theme.isDark() ? '🌙' : '☀️' }}
-      </button>
-    </li>
-  </ul>
-</nav>
+    <button
+      type="button"
+      class="control theme-toggle"
+      aria-label="Dark theme"
+      [attr.aria-pressed]="theme.isDark()"
+      (click)="theme.toggleTheme()"
+    >
+      <span aria-hidden="true">{{ theme.isDark() ? '☾' : '☀' }}</span>
+    </button>
+  </nav>
+</header>
