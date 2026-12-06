@@ -12,6 +12,8 @@ export class Experience {
       title: 'Senior Systems Engineer',
       company: 'Infosys Limited',
       location: 'Pune, India',
+      summary:
+        'My current focus is Java full-stack development with Spring Boot and Angular. I practice implementing Java solutions, designing REST endpoints, and discussing design choices in technical evaluations.',
       details: [],
     },
     {
@@ -19,10 +21,12 @@ export class Experience {
       title: 'Java Full Stack Developer',
       company: 'Hindsol Software Pvt. Ltd.',
       location: 'Varanasi, India',
+      summary:
+        'Built web application features across the stack, from Angular and React interfaces to Spring Boot services backed by MySQL and Oracle.',
       details: [
-        'Built REST APIs with Spring Boot and responsive application screens with Angular.',
+        'Developed REST endpoints with Spring MVC and Spring Boot, then tested and documented request and response behavior in Postman.',
         'Implemented JWT authentication with Spring Security and integrated MySQL using JPA and Hibernate.',
-        'Optimized database queries and collaborated on application changes using Git and GitHub.',
+        'Refined Hibernate entity mappings and database queries, and reviewed application changes with the team in GitHub.',
       ],
     },
   ];

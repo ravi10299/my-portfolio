@@ -1,5 +1,6 @@
 import { Component, HostListener, inject, signal } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
+import { AmbientMotion } from '../../services/ambient-motion';
 import { ThemeService } from '../../services/theme';
 
 @Component({
@@ -9,6 +10,7 @@ import { ThemeService } from '../../services/theme';
 })
 export class Navbar {
   private readonly document = inject(DOCUMENT);
+  readonly motion = inject(AmbientMotion);
   readonly theme = inject(ThemeService);
   readonly menuOpen = signal(false);
   readonly activeSection = signal('home');

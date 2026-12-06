@@ -1,9 +1,9 @@
 import { Component } from '@angular/core';
-import { Sculpture } from '../sculpture/sculpture';
+import { TechStack } from '../tech-stack/tech-stack';
 
 @Component({
   selector: 'app-hero',
-  imports: [Sculpture],
+  imports: [TechStack],
   templateUrl: './hero.html',
   styleUrl: './hero.css',
 })
