@@ -1,4 +1,5 @@
 import { afterNextRender, Component, DestroyRef, ElementRef, inject } from '@angular/core';
+import { CursorLight } from './components/cursor-light/cursor-light';
 import { Backdrop } from './components/backdrop/backdrop';
 import { Navbar } from './components/navbar/navbar';
 import { Hero } from './components/hero/hero';
@@ -13,6 +14,7 @@ import { FooterComponent } from './components/footer/footer';
   selector: 'app-root',
   imports: [
     Backdrop,
+    CursorLight,
     Navbar,
     Hero,
     About,
