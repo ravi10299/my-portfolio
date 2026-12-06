@@ -1,39 +1,66 @@
 <section class="section" id="projects" aria-labelledby="projects-title">
   <div class="wrap">
     <div class="heading">
-      <h2 class="section-heading" id="projects-title">Selected projects</h2>
+      <h2 class="section-heading" id="projects-title">Selected <em>work.</em></h2>
       <a class="profile-link" href="https://github.com/ravi10299?tab=repositories"
         >All repositories <span aria-hidden="true">→</span></a
       >
     </div>
-
-    <div class="project-grid">
-      @for (project of projects; track project.title) {
-        <article [class.featured]="$first">
-          <div class="project-media">
-            <img [src]="project.image" alt="" loading="lazy" decoding="async" />
+    <fieldset class="showcase">
+      <legend class="visually-hidden">Choose a project to explore</legend>
+      @for (project of projects; track project.github) {
+        <input
+          class="choice visually-hidden"
+          type="radio"
+          name="project"
+          [id]="'choose-project-' + $index"
+          [checked]="$first"
+          [attr.aria-controls]="'project-' + $index"
+        />
+        <label [for]="'choose-project-' + $index" [style.grid-row]="$index + 1">
+          <span class="type">{{ project.category }}</span>
+          <span class="project-name">{{ project.title }}</span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </label>
+        <article [id]="'project-' + $index" [attr.aria-labelledby]="'project-title-' + $index">
+          <div class="stage" [style.--stage-color]="project.color">
+            @if (project.cover) {
+              <img class="cover" [src]="project.cover" alt="" loading="lazy" />
+            }
+            <div class="screen" [class.full-screen]="project.cover">
+              <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+              <img [src]="project.image" [alt]="project.alt" loading="lazy" decoding="async" />
+            </div>
           </div>
           <div class="project-content">
-            <h3>{{ project.title }}</h3>
-            <p class="muted">{{ project.description }}</p>
-            <ul class="tags" aria-label="Technologies">
-              @for (technology of project.tech; track technology) {
-                <li>{{ technology }}</li>
-              }
-            </ul>
+            <div class="project-details">
+              <h3 [id]="'project-title-' + $index">{{ project.title }}</h3>
+              <p>{{ project.description }}</p>
+              <ul class="tags" aria-label="Technologies">
+                @for (technology of project.tech; track technology) {
+                  <li>{{ technology }}</li>
+                }
+              </ul>
+            </div>
             <div class="links">
-              <a [href]="project.github" [attr.aria-label]="project.title + ' source code'"
-                >Source code <span aria-hidden="true">→</span></a
-              >
               @if (project.demo) {
-                <a [href]="project.demo" [attr.aria-label]="project.title + ' live demo'"
-                  >Live demo <span aria-hidden="true">→</span></a
+                <a
+                  class="button button-primary"
+                  [href]="project.demo"
+                  [attr.aria-label]="project.title + ' live demo'"
+                  >Live demo</a
                 >
               }
+              <a
+                class="button"
+                [href]="project.github"
+                [attr.aria-label]="project.title + ' source code'"
+                >Source code</a
+              >
             </div>
           </div>
         </article>
       }
-    </div>
+    </fieldset>
   </div>
 </section>

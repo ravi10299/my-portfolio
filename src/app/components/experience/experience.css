@@ -38,3 +38,18 @@ h3 {
     grid-template-columns: 1fr;
   }
 }
+
+.dates {
+  display: flex;
+  gap: 0.7rem;
+  align-items: center;
+}
+.dates::before {
+  content: '';
+  width: 0.5rem;
+  height: 0.5rem;
+  flex: none;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 13%, transparent);
+}

@@ -3,6 +3,10 @@ import { Component } from '@angular/core';
 interface Project {
   title: string;
   image: string;
+  cover?: string;
+  category: string;
+  color: string;
+  alt: string;
   description: string;
   tech: string[];
   github: string;
@@ -18,7 +22,11 @@ export class ProjectsComponent {
   readonly projects: Project[] = [
     {
       title: 'BuyNest',
-      image: 'unnamed.jpg',
+      image: 'buynest-seller.webp',
+      cover: 'unnamed.jpg',
+      category: 'E-commerce',
+      color: '#7f648b',
+      alt: 'BuyNest seller sign-up page with navigation and registration fields',
       description:
         'An Angular storefront with product search, separate seller and shopper flows, and a cart that supports guest shopping. Sellers can manage their product listings.',
       tech: ['Angular', 'TypeScript', 'RxJS', 'JSON Server'],
@@ -28,6 +36,9 @@ export class ProjectsComponent {
     {
       title: 'Real-Time Chat Application',
       image: 'chat-application.png',
+      category: 'Messaging',
+      color: '#716abb',
+      alt: 'Two chat clients exchanging messages',
       description:
         'A Java messaging app that uses WebSockets to deliver messages between connected users in real time.',
       tech: ['Java', 'Spring MVC', 'WebSocket'],
@@ -36,6 +47,9 @@ export class ProjectsComponent {
     {
       title: 'Movies Explorer',
       image: 'movies-explorer.webp',
+      category: 'Movie discovery',
+      color: '#515e9c',
+      alt: 'Movies Explorer project preview',
       description:
         'A React app for browsing movies, searching by title, and viewing ratings, release dates, and summaries.',
       tech: ['React', 'JavaScript', 'Bootstrap'],
@@ -45,6 +59,9 @@ export class ProjectsComponent {
     {
       title: 'TextUtils',
       image: 'text-utils.webp',
+      category: 'Text processing',
+      color: '#49887d',
+      alt: 'TextUtils text editor and analysis tools',
       description:
         'A browser tool for formatting text and checking word and character counts as you type.',
       tech: ['React', 'JavaScript', 'Tailwind CSS'],
@@ -54,6 +71,9 @@ export class ProjectsComponent {
     {
       title: 'Rock Paper Scissors',
       image: 'rock-paper-scissors.webp',
+      category: 'Browser game',
+      color: '#875e9c',
+      alt: 'Rock Paper Scissors game preview',
       description: 'A browser game with a computer opponent and a running score.',
       tech: ['React', 'JavaScript', 'Bootstrap'],
       github: 'https://github.com/ravi10299/rack-paper-scissors-game/',
