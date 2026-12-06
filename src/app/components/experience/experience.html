@@ -1,35 +1,26 @@
-<section class="experience" id="experience" data-aos="fade-left">
-  <div class="container">
-    <span class="section-title"> Experience </span>
+<section class="section" id="experience" aria-labelledby="experience-title">
+  <div class="wrap">
+    <h2 class="section-heading" id="experience-title">Work experience</h2>
 
-    <h2>Experience & Education</h2>
-
-    <p class="subtitle">My professional journey.</p>
-
-    <div class="timeline">
-      <div class="timeline-item" *ngFor="let item of timeline">
-        <div class="circle"></div>
-
-        <div class="content">
-          <span class="year">
-            {{ item.year }}
-          </span>
-
-          <h3>
-            {{ item.title }}
-          </h3>
-
-          <h4>
-            {{ item.company }}
-          </h4>
-
-          <ul>
-            <li *ngFor="let point of item.description">
-              {{ point }}
-            </li>
-          </ul>
-        </div>
-      </div>
-    </div>
+    <ol class="timeline">
+      @for (role of roles; track role.company) {
+        <li>
+          <p class="dates">{{ role.dates }}</p>
+          <div>
+            <h3>{{ role.title }}</h3>
+            <p class="company">
+              {{ role.company }} <span class="muted">· {{ role.location }}</span>
+            </p>
+            @if (role.details.length) {
+              <ul class="details muted">
+                @for (detail of role.details; track detail) {
+                  <li>{{ detail }}</li>
+                }
+              </ul>
+            }
+          </div>
+        </li>
+      }
+    </ol>
   </div>
 </section>
