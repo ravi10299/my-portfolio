@@ -29,6 +29,19 @@
       }
     </ul>
 
+    @if (motion.available()) {
+      <button
+        type="button"
+        class="control motion-toggle"
+        [attr.aria-label]="
+          motion.paused() ? 'Play background animation' : 'Pause background animation'
+        "
+        [title]="motion.paused() ? 'Play background animation' : 'Pause background animation'"
+        (click)="motion.toggle()"
+      >
+        <i aria-hidden="true" [class.play]="motion.paused()"></i>
+      </button>
+    }
     <button
       type="button"
       class="control theme-toggle"

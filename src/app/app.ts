@@ -1,4 +1,5 @@
 import { afterNextRender, Component, DestroyRef, ElementRef, inject } from '@angular/core';
+import { Backdrop } from './components/backdrop/backdrop';
 import { Navbar } from './components/navbar/navbar';
 import { Hero } from './components/hero/hero';
 import { About } from './components/about/about';
@@ -10,7 +11,17 @@ import { FooterComponent } from './components/footer/footer';
 
 @Component({
   selector: 'app-root',
-  imports: [Navbar, Hero, About, Skills, Experience, ProjectsComponent, Contact, FooterComponent],
+  imports: [
+    Backdrop,
+    Navbar,
+    Hero,
+    About,
+    Skills,
+    Experience,
+    ProjectsComponent,
+    Contact,
+    FooterComponent,
+  ],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })

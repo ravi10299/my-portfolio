@@ -11,6 +11,7 @@
             <p class="company">
               {{ role.company }} <span class="muted">· {{ role.location }}</span>
             </p>
+            <p class="summary">{{ role.summary }}</p>
             @if (role.details.length) {
               <ul class="details muted">
                 @for (detail of role.details; track detail) {

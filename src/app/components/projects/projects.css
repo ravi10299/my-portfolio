@@ -177,7 +177,7 @@ h3 {
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .stage:hover .screen {
-    transform: rotateY(0) rotateX(0) rotateZ(0) scale(1.035);
+    transform: rotateY(var(--tilt-y, 0deg)) rotateX(var(--tilt-x, 0deg)) rotateZ(0) scale(1.025);
   }
 }
 @media (max-width: 49rem) {

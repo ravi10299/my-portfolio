@@ -1,5 +1,7 @@
 import { Component } from '@angular/core';
 
+import { PointerTilt } from '../../directives/pointer-tilt';
+
 interface Project {
   title: string;
   image: string;
@@ -15,6 +17,7 @@ interface Project {
 
 @Component({
   selector: 'app-projects',
+  imports: [PointerTilt],
   templateUrl: './projects.html',
   styleUrl: './projects.css',
 })

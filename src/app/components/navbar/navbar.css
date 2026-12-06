@@ -141,3 +141,32 @@ li a:hover::after {
     transition: transform 0.22s;
   }
 }
+
+.motion-toggle {
+  display: grid;
+  place-items: center;
+}
+.motion-toggle i {
+  height: 11px;
+  width: 8px;
+  border-inline: 2px solid currentColor;
+}
+.motion-toggle i.play {
+  width: 0;
+  height: 0;
+  border: 0;
+  border-block: 5.5px solid transparent;
+  border-left: 8px solid currentColor;
+}
+.control:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+@media (max-width: 26rem) {
+  .nav {
+    gap: 0.38rem;
+  }
+  .brand {
+    gap: 0.4rem;
+  }
+}

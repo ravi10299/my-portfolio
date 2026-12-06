@@ -1,0 +1,31 @@
+:host {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  display: block;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse at 86% 27%,
+      color-mix(in srgb, var(--haze) 72%, transparent),
+      transparent 49%
+    ),
+    radial-gradient(
+      ellipse at 6% 88%,
+      color-mix(in srgb, var(--orbit) 15%, transparent),
+      transparent 53%
+    );
+}
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0.42;
+  mask-image: linear-gradient(110deg, #0003, #0008 46%, #000 100%);
+}
+@media (max-width: 44rem) {
+  canvas {
+    opacity: 0.32;
+  }
+}

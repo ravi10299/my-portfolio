@@ -23,7 +23,7 @@
           <span class="arrow" aria-hidden="true">→</span>
         </label>
         <article [id]="'project-' + $index" [attr.aria-labelledby]="'project-title-' + $index">
-          <div class="stage" [style.--stage-color]="project.color">
+          <div class="stage" appPointerTilt [style.--stage-color]="project.color">
             @if (project.cover) {
               <img class="cover" [src]="project.cover" alt="" loading="lazy" />
             }

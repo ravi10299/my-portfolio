@@ -1,0 +1,43 @@
+<div class="stack" appPointerTilt>
+  <fieldset class="console">
+    <legend class="visually-hidden">Explore my technology stack</legend>
+    <div class="board">
+      @for (tech of technologies; track tech.id) {
+        <div
+          class="socket"
+          [style.--tone]="tech.tone"
+          [style.--mark]="'url(tech/' + tech.id + '.svg)'"
+        >
+          <input
+            type="radio"
+            name="stack-tech"
+            class="visually-hidden"
+            [id]="'key-' + tech.id"
+            [checked]="$first"
+            [attr.aria-describedby]="'usage-' + tech.id"
+          />
+          <label [for]="'key-' + tech.id">
+            <span class="cap">
+              <span class="indicator" aria-hidden="true"></span>
+              <span class="mark" aria-hidden="true">
+                @for (depth of depths; track depth) {
+                  <i [style.transform]="'translateZ(' + depth + 'px)'"></i>
+                }
+                <img [src]="'tech/' + tech.id + '.svg'" width="64" height="64" alt="" />
+              </span>
+              <span class="key-name">{{ tech.name }}</span>
+            </span>
+          </label>
+        </div>
+      }
+    </div>
+    <div class="readout">
+      @for (tech of technologies; track tech.id) {
+        <p [id]="'usage-' + tech.id" [attr.data-tech]="tech.id" [style.--tone]="tech.tone">
+          <span aria-hidden="true"></span><strong>{{ tech.name }}</strong
+          >{{ tech.description }}
+        </p>
+      }
+    </div>
+  </fieldset>
+</div>
