@@ -31,7 +31,7 @@ export class ProjectsComponent {
       color: '#7f648b',
       alt: 'BuyNest seller sign-up page with navigation and registration fields',
       description:
-        'An Angular storefront with product search, separate seller and shopper flows, and a cart that supports guest shopping. Sellers can manage their product listings.',
+        'Shoppers can search the catalog and add products to a guest cart. Sellers sign in to manage their listings in a separate Angular workspace.',
       tech: ['Angular', 'TypeScript', 'RxJS', 'JSON Server'],
       github: 'https://github.com/ravi10299/BuyNest',
       demo: 'https://buy-nest-orcin.vercel.app/home',
@@ -43,7 +43,7 @@ export class ProjectsComponent {
       color: '#716abb',
       alt: 'Two chat clients exchanging messages',
       description:
-        'A Java messaging app that uses WebSockets to deliver messages between connected users in real time.',
+        'Messages appear in connected browsers as soon as another user sends them. A Java server pushes each update over a WebSocket connection.',
       tech: ['Java', 'Spring MVC', 'WebSocket'],
       github: 'https://github.com/ravi10299/Real-Time-Chat-Application',
     },

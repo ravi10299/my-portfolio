@@ -29,12 +29,13 @@ h2 {
 
 .bio img {
   float: left;
-  width: clamp(5.5rem, 10vw, 8rem);
-  height: clamp(7.5rem, 13vw, 10rem);
+  width: clamp(6.5rem, 12vw, 10rem);
+  height: auto;
+  aspect-ratio: 4 / 5;
   margin: 0 1.2rem 0.4rem 0;
   object-fit: cover;
   object-position: center 25%;
-  border-radius: 4rem 4rem 0.6rem 0.6rem;
+  border-radius: 44% 44% 18% 18% / 34% 34% 14% 14%;
   border: 1px solid var(--orbit);
 }
 .education {
