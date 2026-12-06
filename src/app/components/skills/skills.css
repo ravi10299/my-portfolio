@@ -28,3 +28,33 @@ h3 {
     grid-template-columns: 1fr;
   }
 }
+
+.skill-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.9rem;
+  background: linear-gradient(150deg, var(--raised), var(--surface) 60%);
+}
+.skill-card::before {
+  content: '';
+  display: block;
+  width: 1.65rem;
+  height: 3px;
+  border-radius: 99rem;
+  background: var(--accent);
+  margin-bottom: 1.05rem;
+}
+.skill-card:nth-child(even)::before {
+  background: var(--spark);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .skill-card {
+    transition:
+      transform 0.24s ease,
+      border-color 0.24s ease;
+  }
+  .skill-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent);
+  }
+}
