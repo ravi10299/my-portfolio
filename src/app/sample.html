@@ -1,0 +1,57 @@
+<div class="demo" [class.small]="mini()" [attr.data-kind]="id()">
+  @switch(id()){
+    @case('reviewer'){
+      @let entry=reviews[selected()];
+      <div class="brand"><rv-icon name="file"/> Resume Reviewer <span>Sample CV</span></div>
+      <div class="columns">
+        <div><small>Resume sections</small>
+          @for(review of reviews; track review.name;let i=$index){
+            @if(mini()){<p class="tile" [class.active]="!i">{{review.name}}</p>}
+            @else{<button [attr.aria-pressed]="selected()===i" (click)="selected.set(i);reviewed.set(false)">{{review.name}}</button>}
+          }
+        </div>
+        <div class="page">
+          <strong>{{entry.name}}</strong>
+          <p>{{reviewed()?entry.after:entry.text}}</p>
+          <div class="advice"><b>Writing suggestion</b><p>{{entry.tip}}</p></div>
+          @if(!mini()){<button class="action" (click)="reviewed.set(!reviewed())">{{reviewed()?'Restore original':'Apply suggestion'}}</button>}
+        </div>
+      </div>
+    }
+    @case('link2pdf'){
+      <div class="brand"><rv-icon name="layers"/> Link2PDF <span>PDF export</span></div>
+      <div class="columns">
+        <div>
+          <strong>Web page to PDF</strong>
+          @if(mini()){<p class="tile">example.com/docs</p><p class="tile action">Generate PDF</p>}
+          @else{
+            <label>Sample page<select (change)="selected.set(+$any($event.target).value)">@for(page of pages;track page;let i=$index){<option [value]="i">{{page}}</option>}</select></label>
+            <label>Paper size<select (change)="size.set(+$any($event.target).value)"><option value="0">A4</option><option value="1">Letter</option></select></label>
+            <button class="action" (click)="exportPage()">Download sample PDF</button>
+          }
+        </div>
+        <div class="page" [class.letter]="size()===1">
+          <small>Page 1 · {{sizes[size()]}}</small>
+          <strong>{{pages[selected()]}}</strong>
+          <p>{{description()}}</p><div class="lines"></div>
+        </div>
+      </div>
+    }
+    @case('banking'){
+      <div class="brand"><rv-icon name="shield"/> Banking <span>Demo account</span></div>
+      <div class="columns">
+        <div class="balance"><small>Available balance</small><strong aria-live="polite">₹{{money(balance())}}</strong><p>•••• 2048</p></div>
+        <div><strong>Make a transaction</strong>
+          @if(mini()){<div class="tile">₹ 500</div><div class="tile action">Deposit</div>}
+          @else{
+            <label>Amount in rupees<input #amount value="500" type="number" step="0.01" min="0.01" max="1000000"></label>
+            <div class="pair"><button class="action" (click)="update(amount.valueAsNumber,1)">Deposit</button><button (click)="update(amount.valueAsNumber,-1)">Withdraw</button></div>
+            <p role="alert">{{error()}}</p>
+          }
+        </div>
+      </div>
+      <b>Transactions</b>
+      @for(item of transactions();track $index){<p class="transfer">{{item}}</p>}
+    }
+  }
+</div>

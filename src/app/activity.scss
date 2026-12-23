@@ -1,0 +1,133 @@
+:host {
+  display: block;
+}
+.stats,
+.cal-header,
+.cal-footer,
+.stats span,
+.cal-footer div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: space-between;
+}
+.stats {
+  gap: 32px;
+  margin-bottom: 56px;
+  flex-wrap: wrap;
+  justify-content: space-around;
+}
+.stats > * {
+  flex: 1;
+  text-align: left;
+  min-width: 212px;
+}
+.stats > *:hover,
+.inline-link:hover,
+#repositories a:hover {
+  color: var(--accent);
+}
+.stats strong {
+  font: 500 clamp(44px, 5vw, 78px) / 1.3 var(--serif);
+  display: block;
+  letter-spacing: -0.04em;
+}
+.stats span {
+  justify-content: flex-start;
+  margin-top: 10px;
+  font-weight: 500;
+}
+#repositories:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(225px, 100%), 1fr));
+  border-top: 1px solid var(--line);
+  padding: 24px 0 50px;
+  gap: 18px;
+  font-family: var(--mono);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.cal-header {
+  flex-wrap: wrap;
+}
+.cal-header .inline-link {
+  font-size: 14px;
+}
+.calendar {
+  overflow-x: auto;
+  margin: 18px 0 14px;
+  padding: 2px;
+}
+.grid {
+  display: grid;
+  min-width: 685px;
+  gap: clamp(3px, 0.35vw, 6px);
+  grid-auto-flow: column;
+  grid-template-rows: 22px repeat(7, 1fr);
+  grid-template-columns: repeat(var(--cols), 1fr);
+}
+.grid span {
+  font-size: 12px;
+  grid-row: 1;
+  color: var(--soft);
+}
+.grid button,
+i {
+  background: var(--line);
+  border-radius: 3px;
+  aspect-ratio: 1;
+  width: 100%;
+}
+.grid button:disabled {
+  opacity: 0;
+}
+.grid button:enabled:hover {
+  outline: 1px solid var(--ink);
+  outline-offset: 1px;
+}
+i {
+  display: block;
+  width: 13px;
+}
+.grid .low,
+.low {
+  background: #e9b899;
+}
+.grid .mid,
+.mid {
+  background: #cc7849;
+}
+.grid .high,
+.high {
+  background: #a74617;
+}
+.cal-footer {
+  color: var(--soft);
+  font-size: 13px;
+  flex-wrap: wrap;
+}
+.cal-footer div {
+  gap: 6px;
+}
+@media (max-width: 650px) {
+  .stats {
+    display: grid;
+    gap: 12px;
+  }
+  .stats > * {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  .stats strong {
+    font-size: 30px;
+  }
+  .stats span {
+    font-size: 13px;
+    gap: 6px;
+  }
+  .cal-footer {
+    font-size: 12px;
+  }
+}

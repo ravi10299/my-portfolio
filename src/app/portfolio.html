@@ -1,0 +1,121 @@
+<a class="skip" href="#about">Skip introduction</a>
+<header [class.frosted]="scrolled() || menu()" (focusout)="!$any($event.relatedTarget)?.closest('header') && menu.set(false)">
+  <div class="wrap bar">
+    <a href="#home" class="mark" aria-label="Ravi Kumar Verma home" (click)="menu.set(false)">RV<span>.</span></a>
+    <nav id="navigation" aria-label="Main" [class.open]="menu()">
+      @for(label of nav;track label){
+        <a [href]="'#'+label.toLowerCase()" (click)="menu.set(false)" [attr.aria-current]="current()===label?'location':null">{{label}}</a>
+      }
+    </nav>
+    <a class="resume-pill magnetic" [href]="me.resume" target="_blank" rel="noopener">Resume <rv-icon name="external"/></a>
+    <button class="iconbtn" [attr.aria-label]="dark()?'Use light mode':'Use dark mode'" [title]="dark()?'Use light mode':'Use dark mode'" (click)="swapTheme()"><rv-icon [name]="dark()?'sun':'moon'"/></button>
+    <button class="iconbtn burger" id="menu-button" aria-controls="navigation" [attr.aria-expanded]="menu()" [attr.aria-label]="menu()?'Close navigation':'Open navigation'" (click)="menu.set(!menu())"><rv-icon [name]="menu()?'close':'menu'"/></button>
+  </div>
+</header>
+<main (click)="menu.set(false)">
+  <section class="hero" id="home" aria-labelledby="name">
+    <div class="scene" aria-hidden="true">
+      <img class="sunrise" fetchpriority="high" width="1586" height="992" src="assets/photos/ghats.webp" alt="">
+      <div class="glow"></div>
+      <canvas id="river"></canvas>
+    </div>
+    <div class="wrap intro">
+      <p class="eyebrow">Hello, I’m</p>
+      <h1 id="name">Ravi Kumar<br>Verma<span>.</span></h1>
+      <p class="role">{{me.role}}</p>
+      <p class="position">{{me.job}}</p>
+      <p class="location"><rv-icon name="pin"/>{{me.location}}</p>
+      <p class="summary">{{me.intro}}</p>
+      <div class="actions">
+        <a href="#projects" class="btn primary magnetic">View My Work <rv-icon name="down"/></a>
+        <a [href]="me.resume" download="Ravi-Kumar-Verma-Resume.pdf" class="btn magnetic">Download Resume <rv-icon name="download"/></a>
+        <a href="#contact" class="inline-link">Let’s Connect <rv-icon name="external"/></a>
+      </div>
+      <rv-socials/>
+    </div>
+    <a href="#about" class="scroll" aria-label="Scroll to About"><span></span>Scroll</a>
+    <button class="scene-control" (click)="toggleScene()" [attr.aria-label]="paused()?'Play scenery':'Pause scenery'" [title]="paused()?'Play scenery':'Pause scenery'"><rv-icon [name]="paused()?'play':'pause'"/></button>
+  </section>
+  <section id="about" aria-labelledby="about-heading">
+    <div class="wrap space story">
+      <figure class="portrait reveal tilt">
+        <img width="1079" height="1457" src="assets/photos/ravi.webp" loading="lazy" alt="Ravi Kumar Verma in a navy suit">
+      </figure>
+      <div class="reveal">
+        <p class="eyebrow">About me</p>
+        <h2 id="about-heading">From Varanasi to<br>Software Engineering<span>.</span></h2>
+        @for(para of me.story; track para){<p class="prose">{{para}}</p>}
+        <div class="journey" aria-hidden="true">
+          <svg viewBox="0 0 520 57" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.2">
+            <path d="M1 54h130m-128-4h119m-115-4h106m-100-4v-9h18V22l5-3 5 3v20m-8-21 3-12 4 12m-5-12V4l6 2-6 1M18 42v-5q4-6 8 0v5m0-9 3-6h-9l-6 6m28 9h56m-48 0V27h20v15m-22-15h24l-5-6H52zM53 21l4-10 2-6 2 6 5 10M59 5V1l7 1-7 1m-3 39V32q4-6 8 0v10m10 0V30c0-4 6-5 7-10 1 5 7 6 7 10v12m-16-12h18m1 12v-7h12v11"/>
+            <path d="M145 43q46-40 109-12T376 20" stroke-dasharray="3 5"/><path d="M251 28l15-5-7 7 2 7-4-2-3-5-7-1-4-5z" fill="currentColor"/>
+            <path d="M382 54h137m-130 0V35h13v19m0-8V12h19v42m-16-38h12m-12 5h12m-12 6h12m-12 6h12m-12 6h12m-12 6h12m7 9V24h12v30m-7-26v20m10 6V11l16-8v51m-11-40v33m6-36v36m9 7V20h19v34m-16-29h13m-13 5h13m-13 6h13m-13 6h13m4 12V14h14v40m-10-36v29m6-29v29m5 7V32h13v22"/>
+          </svg>
+          <div><span>Varanasi</span><span>Pune</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="contrast" id="experience" aria-labelledby="work-heading">
+    <div class="wrap space split">
+      <div class="reveal"><p class="eyebrow">Experience</p><h2 id="work-heading">Professional<br> journey<span>.</span></h2></div>
+      <div class="timeline">
+        @for(job of jobs;track job.title;let i=$index){
+          <details class="reveal" [open]="i===0">
+            <summary>
+              <span class="employer">@if(job.logo){<img loading="lazy" [src]="job.logo" alt="">}@else{<b>HS</b>}</span>
+              <span class="time">{{job.dates}}</span>
+              <span class="job">{{job.title}}</span>
+              <span>{{job.company}} · {{job.place}}</span>
+              <rv-icon class="plus" name="plus"/>
+            </summary>
+            <p class="prose">{{job.body}}</p><p class="tech">{{job.stack}}</p>
+          </details>
+        }
+      </div>
+    </div>
+  </section>
+  <section class="wrap space" id="skills" aria-labelledby="skills-heading">
+    <div class="reveal"><p class="eyebrow">Skills</p><h2 id="skills-heading">Technical toolkit<span>.</span></h2></div>
+    <div class="skill-cats">
+      @for(cat of skills;track cat.name;let i=$index){
+        <div class="category reveal" [id]="'skill-'+i">
+          <h3><rv-icon [name]="cat.icon"/>{{cat.name}}</h3>
+          <div class="technologies">
+            @for(item of cat.items;track item.title){
+              <span>@if(item.icon){<img loading="lazy" [src]="'assets/tech/'+item.icon+'.svg'" alt="">}@else{<rv-icon [name]="cat.icon"/>}{{item.title}}</span>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  </section>
+  <section id="projects" class="contrast" aria-labelledby="projects-heading"><rv-work/></section>
+  <section id="achievements" class="wrap space" aria-labelledby="activity-heading"><rv-activity/></section>
+  <section class="wrap space split education" id="education" aria-labelledby="education-heading">
+    <div class="reveal"><p class="eyebrow">Education</p><h2 id="education-heading">Academic<br> background<span>.</span></h2></div>
+    <div class="timeline">
+      @for(item of education;track item.degree){
+        <article class="reveal"><span class="time">{{item.years}}</span><h3>{{item.degree}}</h3><p>{{item.major}}</p><p class="prose">{{item.school}}</p></article>
+      }
+      @if(certificates.length){<article class="reveal"><h3>Professional certifications</h3>
+        @for(item of certificates;track item.title){
+          <p>@if(item.url){<a class="inline-link" [href]="item.url" target="_blank" rel="noopener">{{item.title}} · {{item.issuer}} <rv-icon name="external"/></a>}@else{ {{item.title}} · {{item.issuer}} }</p>
+        }
+      </article>}
+    </div>
+  </section>
+  <section id="contact" aria-labelledby="contact-heading"><rv-contact/></section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <a href="#home" class="mark" aria-label="Home">RV<span>.</span></a>
+      <div><strong>{{me.name}}</strong><p>{{me.role}}</p></div>
+      <rv-socials/>
+    </div>
+    <div class="quick">@for(item of nav;track item){<a [href]="'#'+item.toLowerCase()">{{item}}</a>}<a href="#education">Education</a><a [href]="me.resume" download="Ravi-Kumar-Verma-Resume.pdf" class="inline-link">Download Resume <rv-icon name="download"/></a></div>
+    <div class="bottom">© {{year}} Ravi Kumar Verma <a href="#home" class="inline-link">Back to top <rv-icon name="up"/></a></div>
+  </div>
+</footer>
+<div class="cursor" aria-hidden="true"></div>
