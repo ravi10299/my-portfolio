@@ -1,0 +1,25 @@
+<img src="assets/photos/pune.webp" loading="lazy" alt="" width="1902" height="827">
+<div class="wrap space closing">
+  <div class="reveal">
+    <p class="eyebrow">Contact</p>
+    <h2 id="contact-heading">Let’s Build<br>Something<br>Meaningful<span>.</span></h2>
+    <p><rv-icon name="pin"/> Pune, Maharashtra, India</p>
+    <a [href]="'mailto:'+me.email"><rv-icon name="mail"/> {{me.email}}</a>
+    <rv-socials/>
+  </div>
+  <form [formGroup]="form" (ngSubmit)="submit($event)" (input)="clearStatus()" novalidate class="reveal">
+    <div class="two">
+      <label>Full Name<input formControlName="name" required maxlength="100" autocomplete="name" [attr.aria-invalid]="invalid('name')" placeholder="Your name">
+        @if(invalid('name')){<small>Enter your name.</small>}</label>
+      <label>Email Address<input formControlName="email" required maxlength="254" autocomplete="email" type="email" [attr.aria-invalid]="invalid('email')" placeholder="you&#64;company.com">
+        @if(invalid('email')){<small>Enter a valid email address.</small>}</label>
+    </div>
+    <label>Subject<input formControlName="subject" required maxlength="150" [attr.aria-invalid]="invalid('subject')" placeholder="What’s on your mind?">
+      @if(invalid('subject')){<small>Enter a subject.</small>}</label>
+    <label>Message<textarea formControlName="message" rows="4" required maxlength="3000" [attr.aria-invalid]="invalid('message')" placeholder="Tell me about your project or opportunity"></textarea>
+      @if(invalid('message')){<small>Enter a message.</small>}</label>
+    <button type="submit" [disabled]="busy()" class="btn primary magnetic">{{busy()?'Sending…':'Send Message'}} <rv-icon name="external"/></button>
+    <div role="status" class="status" [class.failed]="failed()">{{result() || (me.contactEndpoint?'':'Opens a draft in your email app. Send it there to finish.')}}</div>
+    @if(draft()){<textarea #draftText readonly aria-label="Prepared email draft" [value]="draft()"></textarea><button type="button" class="inline-link" (click)="copy(draftText)">Copy draft <rv-icon name="copy"/></button>}
+  </form>
+</div>

@@ -1,0 +1,152 @@
+:host {
+  --overlap: calc(var(--space) * 0.55);
+  display: block;
+  margin-top: calc(-1 * var(--overlap));
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: #fff;
+  --accent: #ffbd93;
+  background: #2d2431;
+}
+img,
+:host:before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 5% center;
+  z-index: -2;
+}
+:host:before {
+  content: '';
+  z-index: -1;
+  background:
+    linear-gradient(to top, var(--footer-bg) 1%, transparent 30%),
+    linear-gradient(90deg, #13172694, #0d1f3638), linear-gradient(0deg, #0510238f, transparent 55%);
+}
+/* Start the skyline in the space below Education, above the contact content. */
+:host::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(var(--space) + var(--overlap));
+  background-color: var(--paper);
+  mask-image: linear-gradient(to bottom, var(--fade-stops));
+  pointer-events: none;
+  z-index: -1;
+  transition: background-color 0.5s;
+}
+.closing {
+  padding-top: calc(var(--space) + var(--overlap));
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 8%;
+}
+h2 {
+  font-size: clamp(50px, 5.7vw, 100px);
+  margin-bottom: 0.55em;
+}
+.closing p:not(.eyebrow),
+.closing a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 16px 0;
+  font-weight: 500;
+  font-size: clamp(15px, 1.2vw, 19px);
+}
+rv-socials {
+  margin-top: 10px;
+}
+form {
+  background: var(--paper);
+  color: var(--ink);
+  padding: clamp(26px, 3.7vw, 62px);
+  border-radius: 15px;
+  box-shadow: 0 30px 70px #0508182e;
+}
+label {
+  display: block;
+  font-weight: 600;
+  font-size: 14px;
+  margin-bottom: 24px;
+}
+input,
+textarea {
+  display: block;
+  width: 100%;
+  font: 400 16px/1.5 var(--sans);
+  color: var(--ink);
+  background: none;
+  resize: vertical;
+  padding: 12px 0;
+  border: none;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+}
+input:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--ink);
+}
+input::placeholder,
+textarea::placeholder {
+  color: var(--soft);
+}
+.status {
+  margin-top: 16px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--soft);
+}
+small,
+.failed {
+  color: var(--error);
+}
+[aria-invalid='true'] {
+  border-color: var(--error);
+}
+.two {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 22px;
+}
+small {
+  display: block;
+  margin-top: 6px;
+}
+.inline-link {
+  margin-top: 16px;
+  font-size: 14px;
+}
+@media (max-width: 1100px) {
+  .two {
+    display: block;
+  }
+  .closing {
+    gap: 5%;
+  }
+}
+@media (max-width: 780px) {
+  .closing {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  img {
+    height: 64%;
+    object-position: 6% 60%;
+  }
+  :host:before {
+    background: linear-gradient(180deg, #0a162260, #0b1427aa 36%, var(--footer-bg) 63%);
+  }
+  form {
+    padding: 24px;
+  }
+  input,
+  textarea {
+    font-size: 16px;
+  }
+}

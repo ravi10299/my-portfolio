@@ -1,0 +1,155 @@
+:host {
+  display: block;
+  container-type: inline-size;
+  text-align: left;
+  color-scheme: light;
+}
+.demo {
+  --brand: #5d439e;
+  background: #f4f3fa;
+  border-radius: 12px;
+  padding: 4.5%;
+  font-size: 14px;
+  color: #1c2539;
+  line-height: 1.55;
+}
+.brand,
+.pair {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+}
+.brand {
+  font-weight: 700;
+  color: var(--brand);
+  font-size: 1.22em;
+  margin-bottom: 1.5em;
+}
+.brand span {
+  margin-left: auto;
+  font-size: 0.74em;
+  font-weight: 500;
+}
+.columns {
+  display: grid;
+  grid-template-columns: 0.9fr 1.2fr;
+  gap: 5%;
+  align-items: start;
+}
+.page,
+.balance {
+  padding: 1.5em;
+  border-radius: 0.7em;
+  background: white;
+  box-shadow: 0 6px 20px #2222;
+}
+.advice {
+  padding: 0.9em;
+  background: #ece7f9;
+  color: #47337a;
+  border-radius: 0.4em;
+  margin-top: 0.8em;
+}
+strong {
+  display: block;
+  font-size: 1.22em;
+  letter-spacing: -0.03em;
+  margin: 0.3em 0;
+}
+p {
+  margin: 0.25em 0;
+}
+label {
+  display: block;
+  margin-top: 0.8em;
+  font-size: 0.9em;
+}
+input,
+select,
+button,
+.tile {
+  display: block;
+  width: 100%;
+  margin: 0.6em 0;
+  padding: 0.6em 0.8em;
+  border-radius: 0.5em;
+  background: white;
+  color: #212538;
+  font: inherit;
+  border: 1px solid #dadde5;
+  text-align: left;
+}
+button {
+  font-weight: 600;
+  text-align: center;
+}
+button:hover {
+  box-shadow: 0 0 0 1px var(--brand);
+}
+.active,
+button[aria-pressed='true'],
+.action {
+  color: white;
+  background: var(--brand);
+  border-color: transparent;
+}
+[data-kind='link2pdf'] {
+  --brand: #aa421f;
+  background: #faf4ec;
+}
+.lines {
+  height: 4.5em;
+  margin-top: 1.4em;
+  background: repeating-linear-gradient(#eee 0 0.38em, transparent 0.38em 1.2em);
+}
+.letter {
+  margin: 0 -2%;
+}
+.letter .lines {
+  height: 3em;
+}
+[data-kind='banking'] {
+  --brand: #14576a;
+  background: #f5f8fb;
+}
+.balance {
+  color: white;
+  background: linear-gradient(135deg, #0a344d, #238483);
+}
+.balance strong {
+  font-size: 1.8em;
+}
+.transfer {
+  border-top: 1px solid #ccd5df;
+  padding: 0.6em 0;
+  white-space: pre-wrap;
+}
+.small {
+  font-size: 2.9cqw;
+  border-radius: 0;
+  min-height: 65cqw;
+  padding: 4% 6%;
+}
+.small .brand {
+  margin-bottom: 1em;
+}
+.small .action {
+  text-align: center;
+}
+.small .columns {
+  margin-bottom: 1.3em;
+}
+@container (max-width:510px) {
+  .demo:not(.small) .columns {
+    display: block;
+  }
+  .demo:not(.small) .columns > div + div {
+    margin: 1em 0;
+  }
+  .demo:not(.small) .brand {
+    font-size: 1em;
+  }
+  .pair {
+    flex-wrap: wrap;
+  }
+}

@@ -1,0 +1,26 @@
+<div class="reveal">
+  <p class="eyebrow">Achievements</p><h2 id="activity-heading">Coding activity<span>.</span></h2>
+  <div class="stats">
+    <a [href]="me.leetcode" target="_blank" rel="noopener"><strong>{{me.streak}} days</strong><span><rv-icon name="leetcode"/> Past LeetCode streak <rv-icon name="external"/></span></a>
+    <button (click)="full.set(!full())" [attr.aria-expanded]="full()" aria-controls="repositories"><strong>{{snapshot.repositories.length}}</strong><span><rv-icon name="github"/> Public repositories <rv-icon [name]="full()?'minus':'plus'"/></span></button>
+    <a [href]="me.github+'?tab=overview&from='+year+'-01-01&to='+year+'-12-31'" target="_blank" rel="noopener"><strong>{{total}}</strong><span>Public commits in {{year}} <rv-icon name="external"/></span></a>
+  </div>
+  <div id="repositories" [hidden]="!full()">
+    @for(repo of snapshot.repositories;track repo){<a [href]="me.github+'/'+repo" rel="noopener" target="_blank">{{repo}} <rv-icon name="external"/></a>}
+  </div>
+  <div class="cal-header">
+    <h3>GitHub contribution calendar</h3>
+    <a class="inline-link" target="_blank" rel="noopener" [href]="me.github">View GitHub <rv-icon name="external"/></a>
+  </div>
+  <div class="calendar" tabindex="0" aria-label="Calendar showing publicly indexed commits by date">
+    <div class="grid" [style.--cols]="weeks">
+      @for(day of days;track day.key){
+        @if(day.month){<span [style.gridColumn]="day.col">{{day.month}}</span>}
+      }
+      @for(day of days;track day.key){
+        <button [style.gridColumn]="day.col" [style.gridRow]="($index%7)+2" [disabled]="day.hide" [attr.tabindex]="day.value?0:-1" [attr.aria-label]="day.label" [title]="day.label" [class]="day.value>5?'high':day.value>2?'mid':day.value?'low':''" (pointerenter)="caption.set(day.label)" (click)="caption.set(day.label)" (focus)="caption.set(day.label)" (blur)="caption.set('')"></button>
+      }
+    </div>
+  </div>
+  <div class="cal-footer"><span aria-live="polite">{{caption() || 'Public commits · Updated '+formatDate}}</span><div>Less <i></i><i class="low"></i><i class="mid"></i><i class="high"></i> More</div></div>
+</div>

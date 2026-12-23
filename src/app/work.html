@@ -1,0 +1,80 @@
+<div class="wrap space">
+  <div class="reveal"><p class="eyebrow">Featured projects</p><h2 id="projects-heading">Selected work<span>.</span></h2></div>
+  <div class="works">
+    @for(p of items;track p.id;let i=$index){
+      <article class="reveal">
+        <button class="visual tilt" [style.--tint]="p.tint" (click)="show(p,'demo')" aria-haspopup="dialog" [attr.aria-label]="'Preview '+p.name">
+          <span class="index">0{{i+1}} / {{p.images.length?'Application screenshot':'Sample interface'}}</span>
+          <span class="expand"><rv-icon name="external"/></span>
+          <span class="laptop">
+            <span class="display">
+              @if(p.images.length){<img [src]="'assets/work/'+p.images[0].src" loading="lazy" [alt]="p.images[0].label">}
+              @else{<rv-sample [id]="p.id" [mini]="true"/>}
+            </span>
+          </span>
+          @if(p.images[0]?.mobile){<span class="phone"><img loading="lazy" [src]="'assets/work/'+p.images[0].mobile" alt="ElectroMart on a mobile device"></span>}
+        </button>
+        <h3>{{p.name}}</h3>
+        <p class="prose">{{p.brief}}</p>
+        <p class="tech">{{p.stack.join(' · ')}}</p>
+        <div class="work-links">
+          <button class="inline-link" (click)="show(p,'case')" aria-haspopup="dialog" [attr.aria-label]="'Read More about '+p.name">Read More</button>
+          @if(p.live){
+            <a class="inline-link" [href]="p.live" target="_blank" rel="noopener noreferrer" [attr.aria-label]="'Go to Demo for '+p.name+' (opens in a new tab)'"><rv-icon name="play"/> Go to Demo</a>
+          }
+          @if(p.repo){
+            <a class="inline-link" [href]="p.repo" target="_blank" rel="noopener noreferrer" [attr.aria-label]="'GitHub repository for '+p.name+' (opens in a new tab)'"><rv-icon name="github"/> GitHub</a>
+          }
+        </div>
+      </article>
+    }
+  </div>
+</div>
+<dialog #sheet aria-labelledby="project-title" data-lenis-prevent (close)="finish()" (click)="$event.target===sheet&&sheet.close()">
+  @if(project();as p){
+    <div class="paper">
+      <div class="sheet-bar">
+        <button (click)="show(p,'case')" [attr.aria-pressed]="mode()==='case'">Project details</button>
+        <button (click)="show(p,'demo')" [attr.aria-pressed]="mode()==='demo'">{{p.images.length?'Screenshots':'Interactive preview'}}</button>
+        <button class="iconbtn" autofocus aria-label="Close project" (click)="sheet.close()"><rv-icon name="close"/></button>
+      </div>
+      <div class="inside">
+        <h2 id="project-title">{{p.name}}<span>.</span></h2>
+        <p class="prose">{{p.category}}</p>
+        @if(mode()==='case'){
+          <div class="case">
+            <p>{{p.brief}}</p><p class="tech">{{p.stack.join(' · ')}}</p>
+            <h3>Key features</h3>
+            <ul>@for(feature of p.features;track feature){<li>{{feature}}</li>}</ul>
+            <h3>Technical challenge</h3><p>{{p.challenge}}</p>
+            <h3>Implementation</h3><p>{{p.solution}}</p>
+            <button class="btn primary" (click)="show(p,'demo')">{{p.images.length?'View Screenshots':'Interactive Preview'}}</button>
+          </div>
+        }@else if(p.images.length){
+          @let current=p.images[slide()];
+          <div class="gallery">
+            @for(image of p.images;track image.src;let i=$index){
+              <button (click)="change(i,phone()&&!!image.mobile)" [attr.aria-pressed]="slide()===i">{{image.label}}</button>
+            }
+            @if(current.mobile){<button class="device" (click)="change(slide(),!phone())">View {{phone()?'desktop':'mobile'}}</button>}
+          </div>
+          <div class="shot" [class.zoom]="zoom()" [class.mobile]="phone()">
+            <button (click)="zoom.set(!zoom())" [attr.aria-label]="zoom()?'Zoom out':'Zoom in'">
+              <img [src]="'assets/work/'+(phone()?current.mobile:current.src)" [alt]="p.name+' screenshot · '+current.label">
+            </button>
+          </div>
+          <p class="hint">Original screenshot · Select to {{zoom()?'zoom out':'zoom in'}}</p>
+        }@else{
+          <p class="hint">Interactive preview · Sample data only. Changes stay on this device until you close the preview.</p>
+          <rv-sample [id]="p.id"/>
+        }
+        @if(p.live||p.repo){
+          <div class="work-links">
+            @if(p.live){<a [href]="p.live" target="_blank" rel="noopener noreferrer" class="inline-link"><rv-icon name="play"/> Go to Demo</a>}
+            @if(p.repo){<a [href]="p.repo" target="_blank" rel="noopener noreferrer" class="inline-link"><rv-icon name="github"/> GitHub repository</a>}
+          </div>
+        }
+      </div>
+    </div>
+  }
+</dialog>
